@@ -27,7 +27,6 @@ public class Banco {
 		return nuevaCuenta;
 	}
 
-	
 	public boolean depositar(double monto, Cuenta cuenta) {
 		if (monto > 0) {
 			double nuevoSaldo = cuenta.getSaldoActual() + monto;
@@ -38,11 +37,20 @@ public class Banco {
 		}
 	}
 
-	
 	public boolean retirar(double monto, Cuenta cuenta) {
 		if (monto > 0 && monto <= cuenta.getSaldoActual()) {
 			double nuevoSaldo = cuenta.getSaldoActual() - monto;
 			cuenta.setSaldoActual(nuevoSaldo);
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	
+	public boolean transferir(double monto, Cuenta origen, Cuenta destino) {
+		if (retirar(monto, origen)) {
+			depositar(monto, destino);
 			return true;
 		} else {
 			return false;
